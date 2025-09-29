@@ -1,33 +1,51 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarActiveTintColor: '#2980b9',
+        headerShown: true,
+        headerStyle: {
+          backgroundColor: '#2980b9',
+        },
+        headerTintColor: '#fff',
       }}>
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="calculators"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Calculators',
+          tabBarIcon: ({ color, size }) => <Ionicons name="calculator" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="timers"
+        options={{
+          title: 'Timers',
+          tabBarIcon: ({ color, size }) => <Ionicons name="timer" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="protocols"
+        options={{
+          title: 'Protocols',
+          tabBarIcon: ({ color, size }) => <Ionicons name="list" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="references"
+        options={{
+          title: 'References',
+          tabBarIcon: ({ color, size }) => <Ionicons name="book" size={size} color={color} />,
         }}
       />
     </Tabs>
